@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+#define NUM_ATRIBUTOS 3
+#define NUM_CARTAS 5
+
+typedef struct {
+    char nome[30];
+    int atributos[NUM_ATRIBUTOS]; // [0] Força, [1] Velocidade, [2] Inteligência
+} Carta;
+
+void gerarCarta(Carta *carta, const char *nome) {
+    strcpy(carta->nome, nome);
+    for (int i = 0; i < NUM_ATRIBUTOS; i++) {
+        carta->atributos[i] = rand() % 101; // valores de 0 a 100
+    }
+}
+
+void mostrarCarta(Carta carta) {
+    printf("🃏 %s\n", carta.nome);
+    printf("Força: %d\n", carta.atributos[0]);
+    printf("Velocidade: %d\n", carta.atributos[1]);
+    printf("Inteligência: %d\n", carta.atributos[2]);
+}
+
+int main() {
+    srand(time(NULL));
+
+    Carta baralhoJogador1[NUM_CARTAS];
+    Carta baralhoJogador2[NUM_CARTAS];
+
+    // Nomes fictícios para cartas
+    const char *nomes[] = {
+        "Dragão", "Fênix", "Minotauro", "Grifo", "Cérbero"
+    };
+
+    // Gerar cartas
+    for (int i = 0; i < NUM_CARTAS; i++) {
+        gerarCarta(&baralhoJogador1[i], nomes[i]);
+        gerarCarta(&baralhoJogador2[i], nomes[NUM_CARTAS - 1 - i]);
+    }
+
+    // Escolha de atributo
+    int atributo;
+    printf("Escolha o atributo para disputar:\n");
+    printf("0 - Força\n1 - Velocidade\n2 - Inteligência\n");
+    printf("Digite o número do atributo: ");
+    scanf("%d", &atributo);
+
+    // Rodada 1: comparar primeira carta de cada jogador
+    printf("\n--- Carta do Jogador 1 ---\n");
+    mostrarCarta(baralhoJogador1[0]);
+
+    printf("\n--- Carta do Jogador 2 ---\n");
+    mostrarCarta(baralhoJogador2[0]);
+
+    int valor1 = baralhoJogador1[0].atributos[atributo];
+    int valor2 = baralhoJogador2[0].atributos[atributo];
+
+    printf("\n🔍 Comparando atributo escolhido...\n");
+    printf("%s: %d vs %s: %d\n", baralhoJogador1[0].nome, valor1, baralhoJogador2[0].nome, valor2);
+
+    if (valor1 > valor2)
+        printf("🏆 Jogador 1 venceu a rodada!\n");
+    else if (valor2 > valor1)
+        printf("🏆 Jogador 2 venceu a rodada!\n");
+    else
+        printf("🤝 Empate!\n");
+        system("pause");
+
+    return 0;
